@@ -9,6 +9,7 @@ The main session builds the article. A separate verifier subagent checks it agai
    - this brief.
 2. It writes `W/article-review/review-rN.md` and replies with the count and the path.
 3. Fix every finding, rebuild the PDF, and go to the next round.
+4. Stop after 6 rounds even without a PASS. Hand back the open findings to the user instead of looping.
 
 ## Verifier brief
 Check every sentence of the article against the sources. Report each problem with the article text, the source text and time, and a fix.
