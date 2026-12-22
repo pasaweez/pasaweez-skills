@@ -1,0 +1,14 @@
+{
+  "name": "pasaweez",
+  "owner": { "name": "pasaweez", "url": "https://github.com/pasaweez" },
+  "description": "Claude Code plugins by pasaweez.",
+  "plugins": [
+    {
+      "name": "pasaweez-skills",
+      "source": "./",
+      "description": "Claude Code skills for software engineers. Thai-first, works in English.",
+      "category": "engineering",
+      "keywords": ["skills", "meeting", "transcript", "thai"]
+    }
+  ]
+}
