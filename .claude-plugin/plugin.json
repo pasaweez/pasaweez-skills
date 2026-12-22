@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "pasaweez-skills",
-  "version": "0.2.0",
-  "description": "Claude Code skills for software engineers. Thai-first, works in English. First skill: debrief turns a meeting recording, notes, or boards into a transcript, a summary, and minutes.",
+  "version": "0.3.0",
+  "description": "Claude Code skills for software engineers. Thai-first, works in English. First skill: debrief turns a meeting recording, notes, or boards into a transcript and an essay-style meeting article with action items.",
   "author": { "name": "pasaweez", "url": "https://github.com/pasaweez" },
   "repository": "https://github.com/pasaweez/pasaweez-skills",
   "license": "MIT"

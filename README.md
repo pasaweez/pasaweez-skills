@@ -4,7 +4,7 @@ Claude Code skills for software engineers. Thai-first: every skill works in Thai
 
 | Skill | What it does |
 |---|---|
-| `/pasaweez-skills:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript, an internal summary, and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as Markdown, PDF and .docx. |
+| `/pasaweez-skills:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
 
 ## Install
 
@@ -36,7 +36,8 @@ Tested on macOS with Apple Silicon. Linux should work but is untested. Recording
 3. Identifies speakers from the meeting captions, or with pyannote when there are none.
 4. Corrects the transcript with parallel subagents, using your project's people list and glossary.
 5. **Stops once** and asks you, one question at a time, who the speakers are, how names are spelled and what the topic is. Unclear words come as one table you can accept in a single reply.
-6. Writes `_summary.md` and `_minutes.md`, then exports the minutes to PDF and .docx.
+6. Writes `_article.md`. A separate verifier subagent checks every sentence against the transcript, round after round, until it finds nothing.
+7. Exports the article to PDF. Add `outputs: article, summary, minutes` in `.debrief/debrief.md` to also get the bullet summary and the minutes (PDF and .docx).
 
 Settings for each project live in `.debrief/` at the project root: `debrief.md`, `people.md`, `glossary.md` and optional `templates/`. They are created on the first run. Re-running on a meeting folder resumes from where it stopped.
 
@@ -44,6 +45,7 @@ Settings for each project live in `.debrief/` at the project root: `debrief.md`,
 
 - The checkpoint questions follow the approach of [Matt Pocock's grilling skill](https://github.com/mattpocock/skills) (MIT).
 - Minutes content follows ISO/IEC 29110-5-1-2 (Meeting Record).
+- The article ends with action items that each have an owner and a due date, as in [Atlassian's meeting notes guidance](https://www.atlassian.com/software/confluence/templates/meeting-notes): "Assigning a specific person and a due date to each task keeps work moving forward."
 
 ## License
 
