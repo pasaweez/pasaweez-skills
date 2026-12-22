@@ -1,2 +1,50 @@
 # pasaweez-skills
-Claude Code skills for software engineers. Thai-first, works in English.
+
+Claude Code skills for software engineers. Thai-first: every skill works in Thai and English, with Buddhist-era dates, Thai fonts, and Thai document rules built in.
+
+| Skill | What it does |
+|---|---|
+| `/pasaweez-skills:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript, an internal summary, and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as Markdown, PDF and .docx. |
+
+## Install
+
+```text
+/plugin marketplace add pasaweez/pasaweez-skills
+/plugin install pasaweez-skills@pasaweez
+```
+
+### What `/pasaweez-skills:debrief` needs
+
+Run `bash <plugin dir>/skills/debrief/scripts/doctor.sh`. It checks for each of these and prints the install command for anything missing.
+
+- `ffmpeg`, `pandoc`, `uv`, `python3`, `whisper-cpp` (`brew install ffmpeg pandoc uv whisper-cpp`)
+- the whisper `ggml-large-v3.bin` model and the `ggml-silero-v5.1.2.bin` VAD model in `~/.cache/whisper.cpp/`
+- Google Chrome, or Playwright's `chromium-headless-shell`, for PDF export
+- **Optional, for recordings without captions:** a Hugging Face token (`hf auth login`) with the [pyannote/speaker-diarization-3.1](https://huggingface.co/pyannote/speaker-diarization-3.1) terms accepted
+- **Optional:** the `diagram-design` skill for nicer redrawn flows. Without it, diagrams are drawn in Mermaid.
+
+Tested on macOS with Apple Silicon. Linux should work but is untested. Recordings never leave your machine.
+
+## How `/pasaweez-skills:debrief` works
+
+```
+/pasaweez-skills:debrief path/to/recording.mp4
+```
+
+1. Copies the inputs into `<output_dir>/<DDMMYYYYNN> <topic>/record/`.
+2. Transcribes the audio locally with whisper.cpp large-v3.
+3. Identifies speakers from the meeting captions, or with pyannote when there are none.
+4. Corrects the transcript with parallel subagents, using your project's people list and glossary.
+5. **Stops once** and asks you, one question at a time, who the speakers are, how names are spelled and what the topic is. Unclear words come as one table you can accept in a single reply.
+6. Writes `_summary.md` and `_minutes.md`, then exports the minutes to PDF and .docx.
+
+Settings for each project live in `.debrief/` at the project root: `debrief.md`, `people.md`, `glossary.md` and optional `templates/`. They are created on the first run. Re-running on a meeting folder resumes from where it stopped.
+
+## Credits
+
+- The checkpoint questions follow the approach of [Matt Pocock's grilling skill](https://github.com/mattpocock/skills) (MIT).
+- Minutes content follows ISO/IEC 29110-5-1-2 (Meeting Record).
+
+## License
+
+MIT

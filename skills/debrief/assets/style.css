@@ -1,0 +1,13 @@
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: var(--font); font-size: var(--size); line-height: 1.25; }
+h1 { font-size: 1.5em; } h2 { font-size: 1.25em; } h3 { font-size: 1.12em; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; }
+th, td { border: 1px solid #999; padding: 2pt 5pt; vertical-align: top; }
+th { background: #eee; }
+img { max-width: 100%; page-break-inside: avoid; }
+tr, blockquote { page-break-inside: avoid; }
+blockquote { border-left: 3pt solid #ccc; margin: 0; padding-left: 8pt; color: #444; }
+code { font-family: var(--font); background: #f3f3f3; }
+/* keep a heading (and a bold caption line) on the same page as what follows */
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+p:has(+ p > img) { break-after: avoid; page-break-after: avoid; }
