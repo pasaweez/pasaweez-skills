@@ -11,10 +11,10 @@ Never run ASR, diarization or other long jobs through a `!` command. Run them as
  "asr_chunks": {"main_00": "done", "main_01": "running"},
  "correct_chunks": {"00": "ok", "01": "fail"},
  "checkpoint": {"done": false, "answers": {}},
- "outputs": {"transcript": false, "summary": false, "minutes": false, "pdf": false, "docx": false}}
+ "outputs": {"transcript": false, "article": false, "summary": false, "minutes": false, "pdf": false, "docx": false}}
 ```
 
-Stages run in this order: `intake`, `asr`, `speakers`, `segments`, `correct`, `assemble`, `checkpoint`, `summary`, `minutes`, `export`, `done`.
+Stages run in this order: `intake`, `asr`, `speakers`, `segments`, `correct`, `assemble`, `checkpoint`, `write`, `verify`, `export`, `done`. `write` makes each file in `outputs` (default: article).
 
 Update `state.json` after every step. On re-run, read it and continue from the first stage that is not done. Re-check the files a "running" stage produced; a chunk whose `.json` is empty or missing is not done.
 
@@ -76,18 +76,23 @@ See `references/checkpoint.md`. After the answers:
 - re-run `assemble`
 - rename the folder and files to the confirmed topic.
 
-## 8–9. summary, minutes
+## 8. write
 
-See `references/writing.md`.
+Write each file in `outputs` per `references/writing.md`.
+
+## 9. verify
+
+Article: run `references/verifier.md` until `VERDICT: PASS`. Summary and minutes: the checks at the end of `references/writing.md`.
 
 ## 10. export
 
 ```bash
+python3 $S/export.py P_article.md --pdf --font "<font>" --size <font_size>
 python3 $S/export.py P_minutes.md --pdf --docx --font "<font>" --size <font_size>
 python3 $S/export.py P_summary.md --pdf ...        # only when the user asks
 ```
 
-Open page 1 of the PDF and look at it: font, tables, headings kept with their content.
+Look at every page of each PDF: font, tables, headings kept with their content, and the PDF checks in `references/writing.md`.
 
 ## Screenshots (video with screen share)
 

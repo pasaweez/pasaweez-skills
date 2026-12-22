@@ -36,6 +36,7 @@ Naming: "minutes" means the record of what was decided (Robert's Rules; ISO 2911
 | 17 | Resume | `_work/state.json` records each stage, ASR chunks, correction chunks and checkpoint answers. Re-running resumes. |
 | 18 | Evals | Public set in this repo: synthetic Thai meetings made with `say -v Kanya`, (1) audio only and (2) notes + images. Private set in the user's project repo, never pushed: a real meeting with the user's final files as the reference. |
 | 19 | No audio | Skip the transcript. Pull text from `.excalidraw`, read images and notes, and cite `[โน้ต]` / `[ภาพที่ n]`. The summary header says it was built from notes and images. |
+| 21 | Article output | Default output is an essay-style article (`_article.md` + PDF): headline, dek, meta line, topic sections whose headings state the point, pictures under the text they support, writer's views only in view boxes, then open questions, then action items last (task, owner, due, time ref; "ไม่ระบุ" when not stated). Summary and minutes are made on request (`outputs`). A verifier subagent loop checks the article before export. Built from a real 6-page article the user approved, which took 5 verifier rounds (25, 3, 2, 1, 0 findings). |
 | 20 | Release | Push and tag `v0.1.0` only after the public evals pass, a run on the real meeting comes close to the reference, and a scan finds no project data. Push only on the user's order. |
 
 ## Minutes template rules (from the final reference document)

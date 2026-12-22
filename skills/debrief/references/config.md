@@ -13,7 +13,8 @@ These files live at the root of the project repo, never in this plugin. On the f
 - font: TH Sarabun New           # PDF and .docx export
 - font_size: 16
 - note_taker: <formal first name>
-- internal_note: ใช้ภายในทีม       # quote line at the top of the summary
+- internal_note: ใช้ภายในทีม       # note in the article meta line and at the top of the summary
+- outputs: article                # any of: article, summary, minutes (comma separated)
 - diagrams: auto                 # auto | diagram-design | mermaid
 - asr_chunk_s: 1800
 - corrector_chunk_s: 600
@@ -49,7 +50,7 @@ Correctors grep this file. It grows after each checkpoint. Keep it as a table; i
 
 ## `.debrief/templates/` (optional)
 
-Any of `minutes.md`, `summary.md` or `transcript_header.md` placed here replaces the bundled template.
+Any of `article.md`, `minutes.md`, `summary.md` or `transcript_header.md` placed here replaces the bundled template.
 
 ## `.gitignore` lines (add once, with the user's OK)
 

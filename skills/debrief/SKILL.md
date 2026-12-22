@@ -1,16 +1,17 @@
 ---
 name: debrief
-description: Turns a meeting's raw inputs (video or voice recording, notes, photos, Excalidraw boards, existing transcripts) into three forward-ready files - a speaker-separated transcript, an internal topic summary with screenshots and diagrams, and ISO/IEC 29110 meeting minutes (รายงานการประชุม) exported to PDF and .docx. Thai-first, works in English. Use when the user says "debrief", "สรุปประชุม", "ทำรายงานการประชุม", "ถอดเสียงประชุม", "meeting minutes from this recording", or hands over a meeting recording or notes to write up.
+description: Turns a meeting's raw inputs (video or voice recording, notes, photos, Excalidraw boards, existing transcripts) into a speaker-separated transcript and an essay-style article (บทความสรุปประชุม) with pictures and diagrams that ends with open questions and action items, as PDF. On request it also writes a bullet topic summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. Thai-first, works in English. Use when the user says "debrief", "สรุปประชุม", "ทำรายงานการประชุม", "ถอดเสียงประชุม", "meeting minutes from this recording", or hands over a meeting recording or notes to write up.
 argument-hint: "[path to recording, notes or folder]"
 ---
 
 # debrief
 
-Make three files for a meeting, in this order, each named `<DDMMYYYYNN>_<topic>_<type>`:
+Make these files for a meeting, each named `<DDMMYYYYNN>_<topic>_<type>`. By default: `transcript` and `article`. Add `summary` and `minutes` when the user asks or `outputs` in `.debrief/debrief.md` lists them.
 
 | type | Thai title | for | what |
 |---|---|---|---|
 | `transcript` (.md/.srt/.json) | ถอดเสียงประชุม | team | verbatim, by speaker, `[HH:MM:SS]` time of day |
+| `article` (.md + .pdf) | บทความสรุปประชุม | team | essay by topic, pictures and diagrams, `[HH:MM]` refs, writer's view boxes, open questions, action items last |
 | `summary` (.md, PDF on request) | สรุปการประชุม | team only | narrative by topic, reasons, `[HH:MM]` refs, screenshots, diagrams |
 | `minutes` (.md + .pdf + .docx) | รายงานการประชุม | attendees | ISO/IEC 29110 Meeting Record: agreements A, actions T, open issues O |
 
@@ -30,10 +31,10 @@ Make three files for a meeting, in this order, each named `<DDMMYYYYNN>_<topic>_
    - take `$ARGUMENTS` as the input file or folder
    - with no argument, take the newest item in `inbox_dir` and confirm it with the user
    - create the meeting folder (`references/pipeline.md` §intake).
-4. **Pipeline.** Follow `references/pipeline.md`: intake → asr → speakers → segments → correct (parallel subagents, `references/corrector.md`) → assemble → **checkpoint** → summary → minutes → export.
-5. **Write** the summary and minutes per `references/writing.md`, using templates from `.debrief/templates/` or `${CLAUDE_SKILL_DIR}/assets/templates/<th|en>/`.
-6. **Export.** Run `python3 ${CLAUDE_SKILL_DIR}/scripts/export.py <minutes.md> --pdf --docx --font "<font>" --size <n>`. Look at page 1 of the PDF.
-7. **Hand back.** List the files with links, any open questions, and what the user should check before sending the minutes. Do not send anything yourself.
+4. **Pipeline.** Follow `references/pipeline.md`: intake → asr → speakers → segments → correct (parallel subagents, `references/corrector.md`) → assemble → **checkpoint** → write → verify (`references/verifier.md`) → export.
+5. **Write** each output per `references/writing.md`, using templates from `.debrief/templates/` or `${CLAUDE_SKILL_DIR}/assets/templates/<th|en>/`.
+6. **Export.** `python3 ${CLAUDE_SKILL_DIR}/scripts/export.py <article.md> --pdf --font "<font>" --size <n>`; minutes also take `--docx`. Look at every page.
+7. **Hand back.** List the files with links, the verifier rounds and findings, any open questions, and what the user should check before sending anything. Do not send anything yourself.
 
 ## Scripts (`${CLAUDE_SKILL_DIR}/scripts/`)
 | script | does |
