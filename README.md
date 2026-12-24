@@ -1,4 +1,4 @@
-# pasaweez-skills
+# pasaweez/skills
 
 Claude Code skills for software engineers. They work in Thai and English. `debrief` is Thai-first, with Buddhist-era dates, Thai fonts, and Thai document rules built in.
 
@@ -11,7 +11,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 ## Install
 
 ```text
-/plugin marketplace add pasaweez/pasaweez-skills
+/plugin marketplace add pasaweez/skills
 /plugin install pasaweez@pasaweez
 ```
 

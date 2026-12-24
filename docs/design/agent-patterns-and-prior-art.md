@@ -6,7 +6,7 @@ Added in 0.4.0. Both skills were first written for one person's private setup. T
 
 | Topic | Decision | Why |
 |---|---|---|
-| Plugin name | `pasaweez` (was `pasaweez-skills`) | The old command names were too long. The repo name did not change. |
+| Plugin name | `pasaweez` (was `pasaweez-skills`) | The old command names were too long. The repo was later renamed from `pasaweez/pasaweez-skills` to `pasaweez/skills`. GitHub redirects the old links. |
 | Personal settings | Model, effort, agent limits, and the knowledge base come from the user's `CLAUDE.md` | The skill stays the same for everyone. |
 | Size of `agent-patterns` | `SKILL.md` picks a pattern. The steps are in `references/`, one file for each pattern. | Claude loads only the steps it needs. |
 | Default check | One verifier. Several reviewers only for several kinds of risk, or when the user asks. | One checker costs less. |
