@@ -4,7 +4,7 @@
   "description": "Claude Code plugins by pasaweez.",
   "plugins": [
     {
-      "name": "pasaweez-skills",
+      "name": "pasaweez",
       "source": "./",
       "description": "Claude Code skills for software engineers. Thai-first, works in English.",
       "category": "engineering",

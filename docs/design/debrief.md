@@ -1,4 +1,4 @@
-# `/pasaweez-skills:debrief` design
+# `/pasaweez:debrief` design
 
 Status: agreed on 2026-11-11 in a grilling session. Built from a working manual pipeline that ran on a real 2-hour Thai requirements meeting. That meeting's data stays private and is not in this repo.
 
@@ -18,7 +18,7 @@ Naming: "minutes" means the record of what was decided (Robert's Rules; ISO 2911
 
 | # | Topic | Decision |
 |---|---|---|
-| 1–2 | Packaging | Plugin `pasaweez-skills` (was `zx`). Skills live under `skills/`. This skill is `debrief`. |
+| 1–2 | Packaging | Plugin `pasaweez` (was `zx`, then `pasaweez-skills`). Skills live under `skills/`. This skill is `debrief`. |
 | 3 | License | MIT, public repo `pasaweez/pasaweez-skills`. |
 | 4 | ASR | whisper.cpp large-v3 + silero VAD, chunked (default 1800 s), with a RAM/CPU watchdog. If a transcript already exists, skip ASR. |
 | 5 | Project config | `.debrief/` in the project repo: `debrief.md` (settings), `people.md` (formal first name, nickname, meeting account, position, side), `glossary.md`, `templates/` (overrides). Created on first run. Never stored in this plugin. |
@@ -32,7 +32,7 @@ Naming: "minutes" means the record of what was decided (Robert's Rules; ISO 2911
 | 13 | Transcript correction | Split into chunks (default 600 s). Parallel subagents correct each chunk using the corrector rules + glossary + people. A validator checks for no dropped segments and complete ids; too many `[ไม่ชัด]` only produces a warning. |
 | 14 | Summary layout | Title, internal-use note, header table, attendees, people mentioned, key points, numbered topics (ordered by agenda if one was given, else by content), Next Actions, open questions, extra images. |
 | 15 | Confirmation | No confirmation section in the document. The email or chat reply is the proof. On request, the skill sets สถานะ to "ยืนยันแล้ว <date>". |
-| 16 | Invocation | `/pasaweez-skills:debrief <path>` takes a file or folder and copies inputs into `record/`. With no path, it takes the newest item in the configured inbox and asks for confirmation. |
+| 16 | Invocation | `/pasaweez:debrief <path>` takes a file or folder and copies inputs into `record/`. With no path, it takes the newest item in the configured inbox and asks for confirmation. |
 | 17 | Resume | `_work/state.json` records each stage, ASR chunks, correction chunks and checkpoint answers. Re-running resumes. |
 | 18 | Evals | Public set in this repo: synthetic Thai meetings made with `say -v Kanya`, (1) audio only and (2) notes + images. Private set in the user's project repo, never pushed: a real meeting with the user's final files as the reference. |
 | 19 | No audio | Skip the transcript. Pull text from `.excalidraw`, read images and notes, and cite `[โน้ต]` / `[ภาพที่ n]`. The summary header says it was built from notes and images. |
