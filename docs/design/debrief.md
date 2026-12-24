@@ -19,7 +19,7 @@ Naming: "minutes" means the record of what was decided (Robert's Rules; ISO 2911
 | # | Topic | Decision |
 |---|---|---|
 | 1–2 | Packaging | Plugin `pasaweez` (was `zx`, then `pasaweez-skills`). Skills live under `skills/`. This skill is `debrief`. |
-| 3 | License | MIT, public repo `pasaweez/pasaweez-skills`. |
+| 3 | License | MIT, public repo `pasaweez/skills` (was `pasaweez/pasaweez-skills`). |
 | 4 | ASR | whisper.cpp large-v3 + silero VAD, chunked (default 1800 s), with a RAM/CPU watchdog. If a transcript already exists, skip ASR. |
 | 5 | Project config | `.debrief/` in the project repo: `debrief.md` (settings), `people.md` (formal first name, nickname, meeting account, position, side), `glossary.md`, `templates/` (overrides). Created on first run. Never stored in this plugin. |
 | 6 | Meeting folder | `<out>/<DDMMYYYYNN> <topic>/` with `record/` (raw inputs), `attachment/` (screenshots), `diagrams/` and `_work/` (intermediates). `_work/` is committed except audio and raw ASR; the skill adds the `.gitignore` lines. |
