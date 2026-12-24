@@ -1,19 +1,23 @@
 # pasaweez-skills
 
-Claude Code skills for software engineers. Thai-first: every skill works in Thai and English, with Buddhist-era dates, Thai fonts, and Thai document rules built in.
+Claude Code skills for software engineers. They work in Thai and English. `debrief` is Thai-first, with Buddhist-era dates, Thai fonts, and Thai document rules built in.
 
 | Skill | What it does |
 |---|---|
-| `/pasaweez-skills:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
+| `/pasaweez:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
+| `/pasaweez:agent-patterns` | Picks how many agents a task needs and how they work together: one agent, a verifier, lanes, best of N, a council, or reviewers. Claude reads only the steps of the pattern it picks. |
+| `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
 
 ## Install
 
 ```text
 /plugin marketplace add pasaweez/pasaweez-skills
-/plugin install pasaweez-skills@pasaweez
+/plugin install pasaweez@pasaweez
 ```
 
-### What `/pasaweez-skills:debrief` needs
+Before 0.4.0 the plugin was named `pasaweez-skills`. If you installed that name, first run `/plugin uninstall pasaweez-skills@pasaweez` and `/plugin marketplace update pasaweez`.
+
+### What `/pasaweez:debrief` needs
 
 Run `bash <plugin dir>/skills/debrief/scripts/doctor.sh`. It checks for each of these and prints the install command for anything missing.
 
@@ -25,10 +29,10 @@ Run `bash <plugin dir>/skills/debrief/scripts/doctor.sh`. It checks for each of 
 
 Tested on macOS with Apple Silicon. Linux should work but is untested. Recordings never leave your machine.
 
-## How `/pasaweez-skills:debrief` works
+## How `/pasaweez:debrief` works
 
 ```
-/pasaweez-skills:debrief path/to/recording.mp4
+/pasaweez:debrief path/to/recording.mp4
 ```
 
 1. Copies the inputs into `<output_dir>/<DDMMYYYYNN> <topic>/record/`.

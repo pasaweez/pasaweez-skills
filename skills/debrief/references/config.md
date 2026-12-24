@@ -7,7 +7,7 @@ These files live at the root of the project repo, never in this plugin. On the f
 ```markdown
 # debrief settings
 - output_dir: Meeting            # meeting folders are created here
-- inbox_dir: Inbox               # where /pasaweez-skills:debrief with no path looks for the newest input
+- inbox_dir: Inbox               # where /pasaweez:debrief with no path looks for the newest input
 - language: th                   # th | en | auto (= language of the meeting)
 - whisper_lang: th               # whisper -l code; auto to detect
 - font: TH Sarabun New           # PDF and .docx export
