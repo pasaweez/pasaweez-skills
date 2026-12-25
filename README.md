@@ -7,6 +7,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 | `/pasaweez:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
 | `/pasaweez:agent-patterns` | Picks how many agents a task needs and how they work together: one agent, a verifier, lanes, best of N, a council, or reviewers. Claude reads only the steps of the pattern it picks. |
 | `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
+| `/pasaweez:readme` | Writes or updates a project's README. It checks every claim against the code, and records light and dark pictures and a short GIF of the app with a script that stays in your repo. |
 
 ## Install
 
@@ -28,6 +29,10 @@ Run `bash <plugin dir>/skills/debrief/scripts/doctor.sh`. It checks for each of 
 - **Optional:** the `diagram-design` skill for nicer redrawn flows. Without it, diagrams are drawn in Mermaid.
 
 Tested on macOS with Apple Silicon. Linux should work but is untested. Recordings never leave your machine.
+
+### What `/pasaweez:readme` needs
+
+The pictures and the clip need Node.js, `ffmpeg`, and Playwright. The text needs none of them.
 
 ## How `/pasaweez:debrief` works
 
