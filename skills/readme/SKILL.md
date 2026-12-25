@@ -74,7 +74,7 @@ If the code is wrong and the README is right, do not hide it in the README. Tell
 - Use a badge only when a reader acts on it.
 - The alt text says what the picture shows, and for a clip, each step.
 - Write no private paths, names, keys, or customer data, in the text or in the pictures.
-- Then run the writing checks that the user's `CLAUDE.md` names.
+- Then run the writing checks that the user's `CLAUDE.md` names. If you cannot start one, read its file and apply its rules. If you cannot do that, report it as not run.
 
 ## Finish
 
@@ -82,5 +82,5 @@ Look at the page as GitHub shows it, on the branch, in light and dark. Then repo
 
 - what you changed and why
 - each false claim you found, with its proof
-- what you did not check
+- what you did not check, and each writing check you did not run
 - problems in the code that you found on the way

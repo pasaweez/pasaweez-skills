@@ -16,8 +16,9 @@ Put everything in `docs/showcase/`, or where the project already keeps such file
 1. Copy [assets/record.mjs](../assets/record.mjs) into the folder. Set `SCREEN` and `FLOW`, and fill in `prepare` and `play`. Leave the rest as it is.
 2. Use sample content that looks real. Never use real user data, keys, or private photos. Use photos only with a license that allows it, such as CC0, and remove location data.
 3. Record the local build of the code that the README describes.
-4. Run it: `npm install --no-save playwright && npx playwright install chromium && node docs/showcase/record.mjs <address>`. It needs `ffmpeg`. If the project already has Playwright, use that one.
-5. Open every file and look at it. Take a few frames from the clip and check that the text is readable, the finger is on the right button, and each step can be seen.
+4. If the project already has Playwright, use it. If not, install `playwright` with the project's own package manager, without a change to its package files (`npm install --no-save playwright` in an npm project or one with no packages), then run `npx playwright install chromium`.
+5. Run `node docs/showcase/record.mjs <address>`. It needs `ffmpeg`.
+6. Open every file and look at it. Take a few frames from the clip and check that the text is readable, the finger is on the right button, and each step can be seen.
 
 ## A good clip
 
